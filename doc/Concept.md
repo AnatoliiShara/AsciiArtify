@@ -1,5 +1,5 @@
 AsciiArtify — Local Kubernetes Options (minikube vs kind vs k3d)
-1) Вступ
+## 1) Вступ
 
 AsciiArtify планує локально розгортати Kubernetes-кластер для розробки і PoC. Розглянуто три інструменти:
 
@@ -24,7 +24,7 @@ AsciiArtify планує локально розгортати Kubernetes-кла
 | UX/простота                     | Зрозуміло, багато гайдлайнів                                                | Для DevOps з Docker досвідчено                           | **Дуже простий флоу**: `k3d cluster create`                         |
 
 
-3) Переваги та недоліки
+## 3) Переваги та недоліки
 minikube
 
 + Гнучкі драйвери (Docker/Podman/VirtualBox/…); аддони (ingress, dashboard).
@@ -43,7 +43,7 @@ k3d
 + Вбудований Traefik як Ingress; простий локальний registry (k3d registry).
 + Дуже зручний CLI та декларативні конфіги.
 – Орієнтується на Docker; під Podman — через сумісний шім (podman-docker), можливі кути.
-4) Ризики ліцензування Docker та альтернатива Podman
+## 4) Ризики ліцензування Docker та альтернатива Podman
 
     Docker Desktop для деяких комерційних сценаріїв може вимагати комерційну ліцензію.
 
@@ -53,7 +53,7 @@ k3d
 
     kind/k3d: можливий запуск з Podman, але інколи потрібні workaround’и (версії, CNI, rootless нюанси). Для PoC рекомендуємо Docker Engine або Podman з podman-docker і тестом сумісності.
 
-5) Рекомендація для PoC
+## 5) Рекомендація для PoC
 
 Для стартапу AsciiArtify на етапі PoC рекомендую k3d:
 
@@ -69,13 +69,17 @@ k3d
 
 Альтернатива, якщо потрібна офіційна “ваніль” Kubernetes-бази — kind.
 minikube залишити як варіант для новачків/демо з аддонами (особливо якщо зручно через Podman-драйвер).
-6) Demo (asciinema)
-    [![asciicast](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP.svg)](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP)
+## 6) Demo (asciinema)
+
+Розгортання k3d-кластера і сервісу “Hello World” (Ingress через Traefik) + валідація `curl`.
+
+[![asciicast](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP.svg)](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP)
+
+> Пряме посилання (якщо прев’ю не грузиться):
+> https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP
 
 
-    Розгортання k3d-кластера і сервісу “Hello World” (Ingress через Traefik) + валідація curl:
-
-7) Швидкий старт з k3d (локально)
+## 7) Швидкий старт з k3d (локально)
 
     Потребує встановлених: k3d, kubectl, Docker/Podman.
 
@@ -155,7 +159,7 @@ curl -s http://hello.local:8080 | head
 
 k3d cluster delete asciifartify
 
-8) Автоматизація
+## 8) Автоматизація
 8.1 Скрипт (приклад)
 
 scripts/k3d-hello.sh
@@ -193,7 +197,7 @@ jobs:
       - run: kubectl get all -A
       - run: k3d cluster delete ci
 
-9) Висновки
+## 9) Висновки
 
     k3d — найкращий вибір для PoC AsciiArtify: швидкий старт, низькі ресурси, вбудований Traefik, легка автоматизація.
 
