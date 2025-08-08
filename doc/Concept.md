@@ -70,6 +70,8 @@ k3d
 Альтернатива, якщо потрібна офіційна “ваніль” Kubernetes-бази — kind.
 minikube залишити як варіант для новачків/демо з аддонами (особливо якщо зручно через Podman-драйвер).
 6) Demo (asciinema)
+    [![asciicast](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP.svg)](https://asciinema.org/a/C92Dy8kM8PA3PoXwOcv8VSKmP)
+
 
     Розгортання k3d-кластера і сервісу “Hello World” (Ingress через Traefik) + валідація curl:
 
@@ -214,4 +216,4 @@ jobs:
 
     Podman: https://podman.io
 
-    Asciinema: https://asciinema.org
+    Asciinema: https://asciinema.
